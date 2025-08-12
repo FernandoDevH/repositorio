@@ -1,0 +1,535 @@
+        /* ===========================================
+           RESET CSS - Remove estilos padrão do navegador
+           =========================================== */
+        * {
+            margin: 0;           /* Remove margem de todos os elementos */
+            padding: 0;          /* Remove padding de todos os elementos */
+            box-sizing: border-box; /* Faz com que padding e border não afetem o tamanho total do elemento */
+        }
+
+        /* ===========================================
+           VARIÁVEIS CSS - Cores e temas do site
+           =========================================== */
+        :root {
+            --primary-color: #3b82f6;      /* Cor principal - Azul */
+            --secondary-color: #8b5cf6;    /* Cor secundária - Roxo */
+            --accent-color: #ec4899;       /* Cor de destaque - Rosa */
+            --bg-dark: #111827;            /* Fundo escuro principal */
+            --bg-medium: #1f2937;           /* Fundo médio */
+            --bg-light: #374151;           /* Fundo claro */
+            --text-primary: #ffffff;       /* Cor do texto principal */
+            --text-secondary: #9ca3af;     /* Cor do texto secundário */
+            --border-color: #4b5563;       /* Cor das bordas */
+        }
+
+        /* ===========================================
+           ESTILOS GERAIS DO BODY
+           =========================================== */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; /* Fonte moderna e compatível */
+            background-color: var(--bg-dark); /* Cor de fundo escura */
+            color: var(--text-primary);      /* Cor do texto branca */
+            line-height: 1.6;                /* Altura da linha para melhor legibilidade */
+            overflow-x: hidden;              /* Esconde barra de rolagem horizontal */
+        }
+
+        /* ===========================================
+           FUNDO ANIMADO COM PARTÍCULAS
+           =========================================== */
+        #particles-canvas {
+            position: fixed;     /* Posição fixa na tela, não rola com o conteúdo */
+            top: 0;              /* Alinha ao topo da tela */
+            left: 0;             /* Alinha à esquerda da tela */
+            width: 100%;         /* Largura total da tela */
+            height: 100%;        /* Altura total da tela */
+            z-index: 0;          /* Fica atrás de todo o conteúdo */
+            pointer-events: none; /* Permite clicar através do canvas */
+        }
+
+        /* ===========================================
+           NAVEGAÇÃO PRINCIPAL
+           =========================================== */
+        nav {
+            position: fixed;                    /* Menu fixo no topo da página */
+            top: 0;                            /* No topo da tela */
+            width: 100%;                       /* Largura total */
+            background: rgba(17, 24, 39, 0.8); /* Fundo semi-transparente */
+            backdrop-filter: blur(10px);       /* Efeito de desfoque no fundo */
+            border-bottom: 1px solid var(--border-color); /* Borda inferior */
+            z-index: 1000;                     /* Fica acima de todo o conteúdo */
+            padding: 1rem 0;                   /* Espaçamento vertical */
+        }
+
+        .nav-container {
+            max-width: 1200px;    /* Largura máxima do conteúdo */
+            margin: 0 auto;       /* Centraliza o container */
+            padding: 0 2rem;      /* Espaçamento lateral */
+            display: flex;        /* Layout flexbox */
+            justify-content: space-between; /* Espaça itens igualmente */
+            align-items: center;  /* Alinha itens verticalmente */
+        }
+
+        .logo {
+            font-size: 1.5rem;                                   /* Tamanho da fonte do logo */
+            font-weight: bold;                                   /* Fonte em negrito */
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color)); /* Gradiente de cores */
+            -webkit-background-clip: text;                       /* Clipa o gradiente ao texto (WebKit) */
+            -webkit-text-fill-color: transparent;                 /* Torna o texto transparente para mostrar o gradiente */
+            background-clip: text;                                /* Clipa o gradiente ao texto (padrão) */
+        }
+
+        .nav-links {
+            display: flex;        /* Layout flexbox para links */
+            gap: 2rem;           /* Espaçamento entre links */
+            list-style: none;    /* Remove marcadores da lista */
+        }
+
+        .nav-links a {
+            color: var(--text-secondary); /* Cor dos links */
+            text-decoration: none;         /* Remove sublinhado */
+            transition: color 0.3s ease;   /* Transição suave de cor */
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);   /* Muda cor ao passar o mouse */
+        }
+
+    
+
+        /* ===========================================
+           SEÇÕES GERAIS
+           =========================================== */
+        section {
+            position: relative;   /* Posição relativa para z-index funcionar */
+            z-index: 1;           /* Fica acima do fundo animado */
+            padding: 5rem 2rem;   /* Espaçamento interno grande */
+        }
+
+        .container {
+            max-width: 1200px;    /* Largura máxima do conteúdo */
+            margin: 0 auto;       /* Centraliza o container */
+        }
+
+        h1, h2 {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color), var(--accent-color)); /* Gradiente multicolorido */
+            -webkit-background-clip: text;       /* Clipa o gradiente ao texto (WebKit) */
+            -webkit-text-fill-color: transparent; /* Torna o texto transparente */
+            background-clip: text;              /* Clipa o gradiente ao texto (padrão) */
+        }
+
+        /* ===========================================
+           SEÇÃO HERO - Apresentação principal
+           =========================================== */
+        #home {
+            min-height: 50vh;   /* Altura mínima da tela inteira */
+            display: flex;       /* Layout flexbox */
+            align-items: center; /* Centraliza verticalmente */
+            justify-content: center; /* Centraliza horizontalmente */
+            text-align: center;  /* Alinha texto ao centro */
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;   /* Tamanho grande do título */
+            margin-bottom: 1rem;  /* Espaçamento inferior */
+            animation: pulse 2s ease-in-out infinite; /* Animação de pulsação */
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; } /* Início e fim: totalmente opaco */
+            50% { opacity: 0.8; }     /* Meio: 80% opaco */
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;   /* Tamanho do subtítulo */
+            color: var(--text-secondary); /* Cor secundária do texto */
+            margin-bottom: 2rem;  /* Espaçamento inferior */
+        }
+
+        .hero-buttons {
+            display: flex;       /* Layout flexbox para botões */
+            gap: 1rem;          /* Espaçamento entre botões */
+            justify-content: center; /* Centraliza botões */
+            flex-wrap: wrap;     /* Permite quebra de linha */
+            margin-bottom: 3rem; /* Espaçamento inferior */
+        }
+
+        .btn {
+            padding: 1rem 2rem;  /* Espaçamento interno do botão */
+            border-radius: 2rem; /* Bordas arredondadas */
+            text-decoration: none; /* Remove sublinhado */
+            font-weight: 600;    /* Fonte semi-negrito */
+            transition: all 0.3s ease; /* Transição suave de todas as propriedades */
+            display: inline-block; /* Permite aplicar padding e margin */
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color)); /* Gradiente de fundo */
+            color: white;         /* Texto branco */
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px); /* Eleva o botão ao passar o mouse */
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3); /* Sombra colorida */
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--primary-color); /* Borda colorida */
+            color: var(--primary-color); /* Texto com cor principal */
+        }
+
+        .btn-secondary:hover {
+            background: rgba(59, 130, 246, 0.1); /* Fundo sutil ao passar o mouse */
+        }
+
+        .social-links {
+            display: flex;       /* Layout flexbox para ícones sociais */
+            gap: 1.5rem;         /* Espaçamento entre ícones */
+            justify-content: center; /* Centraliza ícones */
+        }
+
+        .social-links a {
+            color: var(--text-secondary); /* Cor dos ícones */
+            font-size: 1.5rem;   /* Tamanho dos ícones */
+            transition: color 0.3s ease; /* Transição suave de cor */
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color); /* Muda cor ao passar o mouse */
+        }
+
+        /* ===========================================
+           SEÇÃO SOBRE MIM
+           =========================================== */
+        #about {
+            background: rgba(31, 41, 55, 0.5); /* Fundo semi-transparente */
+        }
+
+        .about-content {
+            display: grid;       /* Layout grid */
+            grid-template-columns: 1fr 1fr; /* Duas colunas iguais */
+            gap: 3rem;          /* Espaçamento entre colunas */
+            align-items: center; /* Alinha itens verticalmente */
+            max-width: 1000px;   /* Largura máxima */
+            margin: 0 auto;     /* Centraliza */
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem; /* Espaçamento entre parágrafos */
+            color: var(--text-secondary); /* Cor do texto */
+            text-align: justify;
+        }
+
+        .stats {
+            display: grid;       /* Layout grid para estatísticas */
+            grid-template-columns: repeat(2, 1fr); /* Duas colunas */
+            gap: 1rem;          /* Espaçamento entre cards */
+        }
+
+        .stat-card {
+            background: rgba(55, 65, 81, 0.5); /* Fundo semi-transparente */
+            padding: 1.5rem;     /* Espaçamento interno */
+            border-radius: 0.5rem; /* Bordas arredondadas */
+            text-align: center;  /* Texto centralizado */
+        }
+
+        .stat-number {
+            font-size: 2rem;     /* Tamanho grande do número */
+            font-weight: bold;   /* Fonte negrito */
+            margin-bottom: 0.5rem; /* Espaçamento inferior */
+        }
+
+        .stat-number.blue { color: var(--primary-color); }   /* Números azuis */
+        .stat-number.purple { color: var(--secondary-color); } /* Números roxos */
+        .stat-number.pink { color: var(--accent-color); }     /* Números rosas */
+        .stat-number.green { color: #10b981; }               /* Números verdes */
+
+        .avatar-container {
+            position: relative;   /* Posição relativa para elementos absolutos */
+            display: flex;       /* Layout flexbox */
+            justify-content: center; /* Centraliza avatar */
+        }
+
+        .avatar {
+            width: 16rem;        /* Largura do avatar */
+            height: 16rem;       /* Altura do avatar */
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color)); /* Gradiente de fundo */
+            border-radius: 50%;  /* Formato circular */
+            display: flex;       /* Layout flexbox */
+            align-items: center; /* Centraliza conteúdo verticalmente */
+            justify-content: center; /* Centraliza conteúdo horizontalmente */
+            font-size: 4rem;     /* Tamanho do emoji */
+        }
+
+        .avatar-inner {
+            width: 14rem;        /* Largura do círculo interno */
+            height: 14rem;       /* Altura do círculo interno */
+            background: var(--bg-dark); /* Fundo escuro */
+            border-radius: 50%;  /* Formato circular */
+            display: flex;       /* Layout flexbox */
+            align-items: center; /* Centraliza conteúdo verticalmente */
+            justify-content: center; /* Centraliza conteúdo horizontalmente */
+        }
+
+        .ping {
+            position: absolute;   /* Posição absoluta */
+            border-radius: 50%;  /* Formato circular */
+            animation: ping 2s ease-in-out infinite; /* Animação de ping */
+        }
+
+        .ping-1 {
+            width: 2rem;         /* Largura do ping 1 */
+            height: 2rem;        /* Altura do ping 1 */
+            background: var(--primary-color); /* Cor azul */
+            top: -0.5rem;        /* Posição acima */
+            right: -0.5rem;      /* Posição à direita */
+        }
+
+        .ping-2 {
+            width: 1.5rem;       /* Largura do ping 2 */
+            height: 1.5rem;      /* Altura do ping 2 */
+            background: var(--secondary-color); /* Cor roxa */
+            bottom: -0.5rem;     /* Posição abaixo */
+            left: -0.5rem;       /* Posição à esquerda */
+        }
+
+        @keyframes ping {
+            0% { transform: scale(1); opacity: 1; }   /* Início: tamanho normal, opaco */
+            100% { transform: scale(1.5); opacity: 0; } /* Fim: tamanho aumentado, transparente */
+        }
+
+        /* ===========================================
+           SEÇÃO DE SKILLS/TECNOLOGIAS
+           =========================================== */
+        .skills-grid {
+            display: grid;       /* Layout grid */
+            grid-template-columns: repeat(3, 1fr); /* Exatamente 3 colunas */
+            gap: 1.5rem;         /* Espaçamento entre cards */
+            max-width: 900px;    /* Largura máxima para acomodar 3 colunas */
+            margin: 0 auto;      /* Centraliza */
+        }
+
+        .skill-card {
+            background: rgba(31, 41, 55, 0.5); /* Fundo semi-transparente */
+            padding: 1.5rem;     /* Espaçamento interno */
+            border-radius: 0.5rem; /* Bordas arredondadas */
+            text-align: center;  /* Texto centralizado */
+            transition: all 0.3s ease; /* Transição suave */
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px); /* Eleva o card ao passar o mouse */
+            background: rgba(55, 65, 81, 0.5); /* Muda o fundo */
+        }
+
+        .skill-icon {
+            font-size: 2.5rem;   /* Tamanho grande do ícone */
+            margin-bottom: 1rem;  /* Espaçamento inferior */
+        }
+
+        .skill-name {
+            font-weight: 600;    /* Fonte semi-negrito */
+            margin-bottom: 0.5rem; /* Espaçamento inferior */
+        }
+
+        .skill-bar {
+            width: 100%;         /* Largura total */
+            height: 0.5rem;      /* Altura fina */
+            background: var(--bg-light); /* Fundo da barra */
+            border-radius: 0.25rem; /* Bordas arredondadas */
+            overflow: hidden;    /* Esconde conteúdo que ultrapassa */
+            margin-bottom: 0.5rem; /* Espaçamento inferior */
+        }
+
+        .skill-progress {
+            height: 100%;        /* Altura total da barra */
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color)); /* Gradiente de progresso */
+            border-radius: 0.25rem; /* Bordas arredondadas */
+            transition: width 1s ease; /* Animação de preenchimento */
+        }
+
+        .skill-level {
+            font-size: 0.875rem; /* Tamanho pequeno do texto */
+            color: var(--text-secondary); /* Cor secundária */
+        }
+
+        /* ===========================================
+           SEÇÃO DE PROJETOS
+           =========================================== */
+        #projects {
+            background: rgba(31, 41, 55, 0.5); /* Fundo semi-transparente */
+        }
+
+        .projects-grid {
+            display: grid;       /* Layout grid */
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Colunas responsivas */
+            gap: 2rem;          /* Espaçamento entre projetos */
+            max-width: 1200px;  /* Largura máxima */
+            margin: 0 auto;     /* Centraliza */
+        }
+
+        .project-card {
+            background: rgba(31, 41, 55, 0.5); /* Fundo semi-transparente */
+            border-radius: 0.5rem; /* Bordas arredondadas */
+            overflow: hidden;   /* Esconde conteúdo que ultrapassa */
+            transition: all 0.3s ease; /* Transição suave */
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px); /* Eleva o card ao passar o mouse */
+            background: rgba(55, 65, 81, 0.5); /* Muda o fundo */
+        }
+
+        .project-image {
+            height: 12rem;       /* Altura da imagem */
+            background: linear-gradient(45deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2)); /* Gradiente sutil */
+            display: flex;       /* Layout flexbox */
+            align-items: center; /* Centraliza conteúdo verticalmente */
+            justify-content: center; /* Centraliza conteúdo horizontalmente */
+            font-size: 3rem;     /* Tamanho grande do emoji */
+        }
+
+        .project-content {
+            padding: 1.5rem;     /* Espaçamento interno */
+        }
+
+        .project-title {
+            font-size: 1.25rem;  /* Tamanho do título */
+            font-weight: 600;    /* Fonte semi-negrito */
+            margin-bottom: 0.5rem; /* Espaçamento inferior */
+        }
+
+        .project-description {
+            color: var(--text-secondary); /* Cor secundária do texto */
+            margin-bottom: 1rem;  /* Espaçamento inferior */
+            text-align: justify;
+        }
+
+        .project-tech {
+            display: flex;       /* Layout flexbox */
+            flex-wrap: wrap;     /* Permite quebra de linha */
+            gap: 0.5rem;         /* Espaçamento entre tags */
+            margin-bottom: 1rem;  /* Espaçamento inferior */
+        }
+
+        .tech-tag {
+            background: rgba(59, 130, 246, 0.2); /* Fundo sutil */
+            color: var(--primary-color); /* Texto com cor principal */
+            padding: 0.25rem 0.75rem; /* Espaçamento interno */
+            border-radius: 1rem; /* Formato de pílula */
+            font-size: 0.875rem; /* Tamanho pequeno */
+        }
+
+        .project-links {
+            display: flex;       /* Layout flexbox */
+            gap: 1rem;          /* Espaçamento entre links */
+        }
+
+        .project-links a {
+            color: var(--primary-color); /* Cor dos links */
+            text-decoration: none;       /* Remove sublinhado */
+            transition: color 0.3s ease;  /* Transição suave de cor */
+        }
+
+        .project-links a:hover {
+            color: var(--secondary-color); /* Muda cor ao passar o mouse */
+        }
+
+        /* ===========================================
+           SEÇÃO DE CONTATO
+           =========================================== */
+        .contact-form {
+            max-width: 600px;    /* Largura máxima do formulário */
+            margin: 0 auto;      /* Centraliza */
+            background: rgba(31, 41, 55, 0.5); /* Fundo semi-transparente */
+            padding: 2rem;       /* Espaçamento interno */
+            border-radius: 0.5rem; /* Bordas arredondadas */
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem; /* Espaçamento inferior */
+        }
+
+        .form-row {
+            display: grid;       /* Layout grid */
+            grid-template-columns: 1fr 1fr; /* Duas colunas iguais */
+            gap: 1rem;          /* Espaçamento entre colunas */
+        }
+
+        label {
+            display: block;      /* Transforma em bloco */
+            margin-bottom: 0.5rem; /* Espaçamento inferior */
+            font-weight: 500;    /* Peso da fonte */
+        }
+
+        input, textarea {
+            width: 100%;         /* Largura total */
+            padding: 0.75rem;     /* Espaçamento interno */
+            background: rgba(55, 65, 81, 0.5); /* Fundo semi-transparente */
+            border: 1px solid var(--border-color); /* Borda */
+            border-radius: 0.5rem; /* Bordas arredondadas */
+            color: var(--text-primary); /* Cor do texto */
+            transition: border-color 0.3s ease; /* Transição suave da borda */
+        }
+
+        input:focus, textarea:focus {
+            outline: none;       /* Remove contorno padrão */
+            border-color: var(--primary-color); /* Muda cor da borda ao focar */
+        }
+
+        textarea {
+            resize: none;        /* Remove opção de redimensionar */
+            min-height: 120px;   /* Altura mínima */
+        }
+
+        /* ===========================================
+           RODAPÉ
+           =========================================== */
+        footer {
+            background: var(--bg-dark); /* Fundo escuro */
+            border-top: 1px solid var(--border-color); /* Borda superior */
+            padding: 2rem 0;      /* Espaçamento vertical */
+            text-align: center;  /* Texto centralizado */
+        }
+
+        .footer-content {
+            max-width: 1200px;  /* Largura máxima */
+            margin: 0 auto;      /* Centraliza */
+            padding: 0 2rem;     /* Espaçamento lateral */
+            display: flex;       /* Layout flexbox */
+            justify-content: center; /* Centraliza itens horizontalmente */
+            align-items: center; /* Alinha verticalmente */
+            flex-wrap: wrap;     /* Permite quebra de linha */
+            gap: 2rem;          /* Espaçamento entre itens */
+            text-align: center;  /* Centraliza texto */
+        }
+
+        .footer-text {
+            color: var(--text-secondary); /* Cor secundária do texto */
+        }
+
+        /* ===========================================
+           BOTÃO VOLTAR AO TOPO
+           =========================================== */
+        .scroll-top {
+            position: fixed;     /* Posição fixa na tela */
+            bottom: 2rem;        /* Distância do fundo */
+            right: 2rem;         /* Distância da direita */
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color)); /* Gradiente de fundo */
+            color: white;        /* Texto branco */
+            border: none;        /* Remove borda */
+            border-radius: 50%;  /* Formato circular */
+            width: 3rem;         /* Largura */
+            height: 3rem;        /* Altura */
+            display: flex;       /* Layout flexbox */
+            align-items: center; /* Centraliza conteúdo verticalmente */
+            justify-content: center; /* Centraliza conteúdo horizontalmente */
+            cursor: pointer;     /* Cursor de mão */
+            transition: all 0.3s ease; /* Transição suave */
+            z-index: 1000;       /* Fica acima de todo o conteúdo */
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-2px); /* Eleva o botão ao passar o mouse */
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3); /* Sombra colorida */
+        }
+
